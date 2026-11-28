@@ -1,5 +1,6 @@
 import { ArrowUpRight } from 'lucide-react'
 import { useState } from 'react'
+import { TiltCard } from '../ui/TiltCard'
 import type { ProjectData } from '../../data/content'
 
 type ProjectCardProps = {
@@ -10,7 +11,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
   const [imageLoaded, setImageLoaded] = useState(false)
 
   return (
-    <article className="project-card card-border group overflow-hidden rounded-[28px] transition duration-300 hover:-translate-y-1 hover:border-violet-300/20 hover:shadow-[0_28px_90px_rgba(54,44,106,0.22)]">
+    <TiltCard className="project-card card-border group overflow-hidden rounded-[28px] transition duration-300 hover:-translate-y-1 hover:border-violet-300/20 hover:shadow-[0_28px_90px_rgba(54,44,106,0.22)]">
       <div className={`project-preview relative aspect-[16/10] overflow-hidden bg-gradient-to-br ${project.accent}`}>
         {!imageLoaded && (
           <div className="absolute inset-0 grid place-items-center p-6">
@@ -62,6 +63,6 @@ export function ProjectCard({ project }: ProjectCardProps) {
           {!project.liveUrl && <span className="text-xs text-slate-500">Live project URL not configured</span>}
         </div>
       </div>
-    </article>
+    </TiltCard>
   )
 }

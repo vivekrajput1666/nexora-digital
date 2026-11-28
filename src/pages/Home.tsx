@@ -3,7 +3,9 @@ import { ArrowRight, Code2, Gauge, Layers3, PencilRuler, ShieldCheck } from 'luc
 import { Button } from '../components/ui/Button'
 import { SectionHeading } from '../components/ui/SectionHeading'
 import { Reveal } from '../components/ui/Reveal'
+import { TiltCard } from '../components/ui/TiltCard'
 import { ProjectCard } from '../components/portfolio/ProjectCard'
+import { InteractiveOrb } from '../components/ui/InteractiveOrb'
 import { projects, services } from '../data/content'
 
 const heroLeadWords = ['We', 'Build', 'Digital', 'Experiences', 'That']
@@ -20,7 +22,7 @@ export function Home() {
         <div className="container-shell relative grid items-center gap-14 py-20 lg:grid-cols-[1.15fr_.85fr]">
           <div className="max-w-3xl">
             <span className="eyebrow hero-enter hero-enter-1">Digital product studio</span>
-            <h1 aria-label="We Build Digital Experiences That Move Businesses Forward." className="mt-7 text-[44px] font-semibold leading-[1.04] tracking-[-0.055em] text-white sm:text-6xl lg:text-[78px]">
+            <h1 aria-label="We Build Digital Experiences That Move Businesses Forward." className="mt-7 text-[44px] font-semibold leading-[1.04] tracking-[-0.055em] text-white sm:text-6xl lg:text-[66px] xl:text-[78px]">
               <span aria-hidden="true">
                 {heroLeadWords.map((word, index) => (
                   <Fragment key={word}>
@@ -29,10 +31,10 @@ export function Home() {
                   </Fragment>
                 ))}
                 {' '}
-                <span className="text-gradient hero-gradient-text">
+                <span className="hero-accent-words">
                   {heroAccentWords.map((word, index) => (
                     <Fragment key={word}>
-                      <span className="hero-word" style={{ animationDelay: `${405 + index * 65}ms` }}>{word}</span>
+                      <span className="hero-word text-gradient hero-gradient-text" style={{ animationDelay: `${405 + index * 65}ms` }}>{word}</span>
                       {index < heroAccentWords.length - 1 ? ' ' : null}
                     </Fragment>
                   ))}
@@ -46,22 +48,8 @@ export function Home() {
             </div>
           </div>
 
-          <div className="relative hidden min-h-[500px] lg:block" aria-label="Agency design preview">
-            <div className="hero-visual absolute right-0 top-14 h-[420px] w-[390px] rounded-[32px] border border-white/10 bg-[#0d1020] p-4 shadow-2xl shadow-violet-950/40">
-              <div className="h-full rounded-[22px] border border-white/[0.07] bg-[#090b16] p-6">
-                <div className="flex items-center justify-between">
-                  <div className="h-3 w-20 rounded-full bg-white/10" />
-                  <div className="flex gap-2"><span className="h-2 w-2 rounded-full bg-violet-400" /><span className="h-2 w-2 rounded-full bg-white/10" /></div>
-                </div>
-                <div className="mt-16 h-4 w-32 rounded-full bg-violet-300/50" />
-                <div className="mt-5 h-11 w-[85%] rounded-xl bg-gradient-to-r from-violet-400/30 to-blue-400/10" />
-                <div className="mt-3 h-3 w-[64%] rounded-full bg-white/[0.07]" />
-                <div className="mt-10 grid grid-cols-2 gap-4">
-                  <div className="h-32 rounded-2xl border border-white/[0.06] bg-white/[0.025] p-4"><Layers3 className="text-violet-300" size={22} /><div className="mt-10 h-2 w-20 rounded-full bg-white/10" /></div>
-                  <div className="h-32 rounded-2xl border border-white/[0.06] bg-white/[0.025] p-4"><Gauge className="text-blue-300" size={22} /><div className="mt-10 h-2 w-20 rounded-full bg-white/10" /></div>
-                </div>
-              </div>
-            </div>
+          <div className="hero-visual relative mx-auto flex min-h-[340px] w-full max-w-[500px] items-center justify-center sm:min-h-[410px] lg:min-h-[520px]">
+            <InteractiveOrb />
           </div>
         </div>
         <a href="#services-overview" className="scroll-cue focus-ring absolute bottom-5 left-1/2 z-10 flex items-center gap-3 rounded-full px-3 py-2 text-[10px] font-medium uppercase tracking-[0.18em] text-slate-500 transition-colors hover:text-slate-300" aria-label="Scroll to services">
@@ -79,14 +67,14 @@ export function Home() {
           <div className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             {services.slice(0, 3).map((service, index) => (
               <Reveal key={service.title} delay={index * 90}>
-                <article className="service-card card-border group rounded-3xl p-7 hover:border-violet-400/20">
+                <TiltCard className="service-card card-border group rounded-3xl p-7 hover:border-violet-400/20">
                   <div className="service-icon grid h-11 w-11 place-items-center rounded-xl bg-violet-500/10 text-violet-300">
                     {[<PencilRuler key="pencil" size={20} />, <Layers3 key="layers" size={20} />, <Code2 key="code" size={20} />][index]}
                   </div>
                   <h3 className="mt-8 text-xl font-semibold text-white">{service.title}</h3>
                   <p className="mt-3 text-sm leading-7 text-slate-400">{service.description}</p>
                   <Button to="/services" variant="secondary" icon={false}><span className="text-violet-300">Explore service</span><ArrowRight size={15} className="text-violet-300" /></Button>
-                </article>
+                </TiltCard>
               </Reveal>
             ))}
           </div>

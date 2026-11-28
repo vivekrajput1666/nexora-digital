@@ -27,13 +27,17 @@ export function Layout() {
 
   return (
     <div className="min-h-screen overflow-hidden bg-navy-950 text-slate-100">
+      <div className="site-ambient" aria-hidden="true">
+        <span className="ambient-light ambient-light-violet" />
+        <span className="ambient-light ambient-light-blue" />
+      </div>
       <Navbar />
-      <main>
+      <main className="relative z-10">
         <div key={location.pathname} className="page-transition">
           <Outlet />
         </div>
       </main>
-      <Footer />
+      <div className="relative z-10"><Footer /></div>
     </div>
   )
 }
